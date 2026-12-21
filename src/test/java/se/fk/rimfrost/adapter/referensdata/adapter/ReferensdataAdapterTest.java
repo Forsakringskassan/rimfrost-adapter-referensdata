@@ -90,6 +90,7 @@ public class ReferensdataAdapterTest
 
       Mockito.when(referensdataMapper.toReferensdataList(apiReferensdataList)).thenReturn(referensdataList);
       assertEquals(referensdataList, referensdataAdapter.getIdtyper());
+      server.verify(WireMock.getRequestedFor(WireMock.urlPathEqualTo("/idtyp")));
    }
 
    @Test
@@ -143,6 +144,7 @@ public class ReferensdataAdapterTest
       var apiReferensdata = createApiReferensData();
       Mockito.when(referensdataMapper.toReferensdata(apiReferensdata)).thenReturn(referensdata);
       assertEquals(referensdata, referensdataAdapter.getIdtyp(TEST_ID));
+      server.verify(WireMock.getRequestedFor(WireMock.urlPathEqualTo("/idtyp/" + TEST_ID)));
    }
 
    @Test
@@ -154,6 +156,7 @@ public class ReferensdataAdapterTest
 
       Mockito.when(referensdataMapper.toReferensdataList(apiReferensdataList)).thenReturn(referensdataList);
       assertEquals(referensdataList, referensdataAdapter.getYrkandestatusar());
+      server.verify(WireMock.getRequestedFor(WireMock.urlPathEqualTo("/yrkandestatus")));
    }
 
    @Test
@@ -163,6 +166,7 @@ public class ReferensdataAdapterTest
       var apiReferensdata = createApiReferensData();
       Mockito.when(referensdataMapper.toReferensdata(apiReferensdata)).thenReturn(referensdata);
       assertEquals(referensdata, referensdataAdapter.getYrkandestatus(TEST_ID));
+      server.verify(WireMock.getRequestedFor(WireMock.urlPathEqualTo("/yrkandestatus/" + TEST_ID)));
    }
 
    @Test
@@ -174,6 +178,7 @@ public class ReferensdataAdapterTest
 
       Mockito.when(referensdataMapper.toReferensdataList(apiReferensdataList)).thenReturn(referensdataList);
       assertEquals(referensdataList, referensdataAdapter.getAvsiktstyper());
+      server.verify(WireMock.getRequestedFor(WireMock.urlPathEqualTo("/avsiktstyp")));
    }
 
    @Test
@@ -183,6 +188,7 @@ public class ReferensdataAdapterTest
       var apiReferensdata = createApiReferensData();
       Mockito.when(referensdataMapper.toReferensdata(apiReferensdata)).thenReturn(referensdata);
       assertEquals(referensdata, referensdataAdapter.getAvsiktstyp(TEST_ID));
+      server.verify(WireMock.getRequestedFor(WireMock.urlPathEqualTo("/avsiktstyp/" + TEST_ID)));
    }
 
    @Test
@@ -194,6 +200,7 @@ public class ReferensdataAdapterTest
 
       Mockito.when(referensdataMapper.toReferensdataList(apiReferensdataList)).thenReturn(referensdataList);
       assertEquals(referensdataList, referensdataAdapter.getAvslutstyper());
+      server.verify(WireMock.getRequestedFor(WireMock.urlPathEqualTo("/avslutstyp")));
    }
 
    @Test
@@ -203,6 +210,7 @@ public class ReferensdataAdapterTest
       var apiReferensdata = createApiReferensData();
       Mockito.when(referensdataMapper.toReferensdata(apiReferensdata)).thenReturn(referensdata);
       assertEquals(referensdata, referensdataAdapter.getAvslutstyp(TEST_ID));
+      server.verify(WireMock.getRequestedFor(WireMock.urlPathEqualTo("/avslutstyp/" + TEST_ID)));
    }
 
    @Test
@@ -214,6 +222,7 @@ public class ReferensdataAdapterTest
 
       Mockito.when(referensdataMapper.toReferensdataList(apiReferensdataList)).thenReturn(referensdataList);
       assertEquals(referensdataList, referensdataAdapter.getBeslutstyper());
+      server.verify(WireMock.getRequestedFor(WireMock.urlPathEqualTo("/beslutstyp")));
    }
 
    @Test
@@ -223,6 +232,7 @@ public class ReferensdataAdapterTest
       var apiReferensdata = createApiReferensData();
       Mockito.when(referensdataMapper.toReferensdata(apiReferensdata)).thenReturn(referensdata);
       assertEquals(referensdata, referensdataAdapter.getBeslutstyp(TEST_ID));
+      server.verify(WireMock.getRequestedFor(WireMock.urlPathEqualTo("/beslutstyp/" + TEST_ID)));
    }
 
    @Test
@@ -234,6 +244,7 @@ public class ReferensdataAdapterTest
 
       Mockito.when(referensdataMapper.toReferensdataList(apiReferensdataList)).thenReturn(referensdataList);
       assertEquals(referensdataList, referensdataAdapter.getBeslutsutfallstyper());
+      server.verify(WireMock.getRequestedFor(WireMock.urlPathEqualTo("/beslutsutfallstyp")));
    }
 
    @Test
@@ -243,6 +254,7 @@ public class ReferensdataAdapterTest
       var apiReferensdata = createApiReferensData();
       Mockito.when(referensdataMapper.toReferensdata(apiReferensdata)).thenReturn(referensdata);
       assertEquals(referensdata, referensdataAdapter.getBeslutsutfallstyp(TEST_ID));
+      server.verify(WireMock.getRequestedFor(WireMock.urlPathEqualTo("/beslutsutfallstyp/" + TEST_ID)));
    }
 
    @Test
@@ -254,6 +266,7 @@ public class ReferensdataAdapterTest
 
       Mockito.when(referensdataMapper.toReferensdataList(apiReferensdataList)).thenReturn(referensdataList);
       assertEquals(referensdataList, referensdataAdapter.getUppgiftstatustyper());
+      server.verify(WireMock.getRequestedFor(WireMock.urlPathEqualTo("/uppgiftstatustyp")));
    }
 
    @Test
@@ -263,6 +276,7 @@ public class ReferensdataAdapterTest
       var apiReferensdata = createApiReferensData();
       Mockito.when(referensdataMapper.toReferensdata(apiReferensdata)).thenReturn(referensdata);
       assertEquals(referensdata, referensdataAdapter.getUppgiftstatustyp(TEST_ID));
+      server.verify(WireMock.getRequestedFor(WireMock.urlPathEqualTo("/uppgiftstatustyp/" + TEST_ID)));
    }
 
    @Test
@@ -274,6 +288,7 @@ public class ReferensdataAdapterTest
 
       Mockito.when(referensdataMapper.toReferensdataList(apiReferensdataList)).thenReturn(referensdataList);
       assertEquals(referensdataList, referensdataAdapter.getFSSAinformationstyper());
+      server.verify(WireMock.getRequestedFor(WireMock.urlPathEqualTo("/fssainformationstyp")));
    }
 
    @Test
@@ -283,6 +298,7 @@ public class ReferensdataAdapterTest
       var apiReferensdata = createApiReferensData();
       Mockito.when(referensdataMapper.toReferensdata(apiReferensdata)).thenReturn(referensdata);
       assertEquals(referensdata, referensdataAdapter.getFSSAinformationstyp(TEST_ID));
+      server.verify(WireMock.getRequestedFor(WireMock.urlPathEqualTo("/fssainformationstyp/" + TEST_ID)));
    }
 
    @Test
@@ -294,6 +310,7 @@ public class ReferensdataAdapterTest
 
       Mockito.when(referensdataMapper.toReferensdataList(apiReferensdataList)).thenReturn(referensdataList);
       assertEquals(referensdataList, referensdataAdapter.getYrkanderoller());
+      server.verify(WireMock.getRequestedFor(WireMock.urlPathEqualTo("/yrkanderoll")));
    }
 
    @Test
@@ -303,6 +320,7 @@ public class ReferensdataAdapterTest
       var apiReferensdata = createApiReferensData();
       Mockito.when(referensdataMapper.toReferensdata(apiReferensdata)).thenReturn(referensdata);
       assertEquals(referensdata, referensdataAdapter.getYrkanderoll(TEST_ID));
+      server.verify(WireMock.getRequestedFor(WireMock.urlPathEqualTo("/yrkanderoll/" + TEST_ID)));
    }
 
    @Test
@@ -314,6 +332,7 @@ public class ReferensdataAdapterTest
 
       Mockito.when(referensdataMapper.toReferensdataList(apiReferensdataList)).thenReturn(referensdataList);
       assertEquals(referensdataList, referensdataAdapter.getErbjudanden());
+      server.verify(WireMock.getRequestedFor(WireMock.urlPathEqualTo("/erbjudande")));
    }
 
    @Test
@@ -323,6 +342,7 @@ public class ReferensdataAdapterTest
       var apiReferensdata = createApiReferensData();
       Mockito.when(referensdataMapper.toReferensdata(apiReferensdata)).thenReturn(referensdata);
       assertEquals(referensdata, referensdataAdapter.getErbjudande(TEST_ID));
+      server.verify(WireMock.getRequestedFor(WireMock.urlPathEqualTo("/erbjudande/" + TEST_ID)));
    }
 
    @Test
@@ -334,6 +354,7 @@ public class ReferensdataAdapterTest
 
       Mockito.when(referensdataMapper.toReferensdataList(apiReferensdataList)).thenReturn(referensdataList);
       assertEquals(referensdataList, referensdataAdapter.getHandelsestatustyper());
+      server.verify(WireMock.getRequestedFor(WireMock.urlPathEqualTo("/handelsestatustyp")));
    }
 
    @Test
@@ -343,6 +364,7 @@ public class ReferensdataAdapterTest
       var apiReferensdata = createApiReferensData();
       Mockito.when(referensdataMapper.toReferensdata(apiReferensdata)).thenReturn(referensdata);
       assertEquals(referensdata, referensdataAdapter.getHandelsestatustyp(TEST_ID));
+      server.verify(WireMock.getRequestedFor(WireMock.urlPathEqualTo("/handelsestatustyp/" + TEST_ID)));
    }
 
    @Test
@@ -354,6 +376,7 @@ public class ReferensdataAdapterTest
 
       Mockito.when(referensdataMapper.toReferensdataList(apiReferensdataList)).thenReturn(referensdataList);
       assertEquals(referensdataList, referensdataAdapter.getKanaltyper());
+      server.verify(WireMock.getRequestedFor(WireMock.urlPathEqualTo("/kanaltyp")));
    }
 
    @Test
@@ -363,6 +386,7 @@ public class ReferensdataAdapterTest
       var apiReferensdata = createApiReferensData();
       Mockito.when(referensdataMapper.toReferensdata(apiReferensdata)).thenReturn(referensdata);
       assertEquals(referensdata, referensdataAdapter.getKanaltyp(TEST_ID));
+      server.verify(WireMock.getRequestedFor(WireMock.urlPathEqualTo("/kanaltyp/" + TEST_ID)));
    }
 
    @Test
@@ -374,6 +398,7 @@ public class ReferensdataAdapterTest
 
       Mockito.when(referensdataMapper.toReferensdataList(apiReferensdataList)).thenReturn(referensdataList);
       assertEquals(referensdataList, referensdataAdapter.getUppgiftlamnandetyper());
+      server.verify(WireMock.getRequestedFor(WireMock.urlPathEqualTo("/uppgiftlamnandetyp")));
    }
 
    @Test
@@ -383,6 +408,7 @@ public class ReferensdataAdapterTest
       var apiReferensdata = createApiReferensData();
       Mockito.when(referensdataMapper.toReferensdata(apiReferensdata)).thenReturn(referensdata);
       assertEquals(referensdata, referensdataAdapter.getUppgiftlamnandetyp(TEST_ID));
+      server.verify(WireMock.getRequestedFor(WireMock.urlPathEqualTo("/uppgiftlamnandetyp/" + TEST_ID)));
    }
 
    @Test
@@ -392,5 +418,6 @@ public class ReferensdataAdapterTest
       var apiReferensdata = createApiReferensData();
       Mockito.when(referensdataMapper.toReferensdata(apiReferensdata)).thenReturn(referensdata);
       assertDoesNotThrow(() -> referensdataAdapter.getIdtyp(UNKNOWN_PROP_ID));
+      server.verify(WireMock.getRequestedFor(WireMock.urlPathEqualTo("/idtyp/" + UNKNOWN_PROP_ID)));
    }
 }
