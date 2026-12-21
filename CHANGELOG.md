@@ -2,6 +2,22 @@
 
 Changelog of rimfrost-adapter-referensdata.
 
+## 1.1.5 (2026-12-21)
+
+### Bug Fixes
+
+-  add server.verify() to assert each adapter method calls the correct URL ([b16c9](https://github.com/Forsakringskassan/rimfrost-adapter-referensdata/commit/b16c9110bc40445) Ulf Slunga)  
+-  update to rimfrost-service-referensdata-openapi 1.1.4 ([1374d](https://github.com/Forsakringskassan/rimfrost-adapter-referensdata/commit/1374de531d81495) Ulf Slunga)  
+-  **deps**  update dependency io.quarkus:quarkus-bom to v3.40.2 ([c84c3](https://github.com/Forsakringskassan/rimfrost-adapter-referensdata/commit/c84c318ec4ac764) renovate[bot])  
+-  **deps**  update dependency io.quarkus:quarkus-bom to v3.40.1.2 ([1df41](https://github.com/Forsakringskassan/rimfrost-adapter-referensdata/commit/1df411c184ab8e7) renovate[bot])  
+
+### Dependency updates
+
+- update dependency org.wiremock:wiremock to v3.13.3 ([1caf1](https://github.com/Forsakringskassan/rimfrost-adapter-referensdata/commit/1caf19fa723a309) renovate[bot])  
+- update forsakringskassan/.github digest to 28e041c ([e38eb](https://github.com/Forsakringskassan/rimfrost-adapter-referensdata/commit/e38ebc6aea3fe80) renovate[bot])  
+- update forsakringskassan/.github digest to 1c8b290 ([903fe](https://github.com/Forsakringskassan/rimfrost-adapter-referensdata/commit/903feaef73f3c95) renovate[bot])  
+## rimfrost-1_3 (2026-11-11)
+
 ## 1.1.4 (2026-11-11)
 
 ### Bug Fixes
