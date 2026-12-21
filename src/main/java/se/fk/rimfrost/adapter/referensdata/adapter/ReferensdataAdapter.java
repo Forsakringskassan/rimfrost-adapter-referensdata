@@ -17,9 +17,13 @@ import se.fk.rimfrost.adapter.referensdata.model.Referensdata;
 import se.fk.rimfrost.jaxrsspec.controllers.generatedsource.ReferensdataControllerApi;
 
 import java.util.List;
+import java.util.UUID;
 import java.util.function.Function;
 import java.util.function.Supplier;
 
+/**
+ * Adapter for fetching referensdata from the Referensdata service via a JAX-RS proxy client.
+ */
 @SuppressWarnings("unused")
 @ApplicationScoped
 public class ReferensdataAdapter
@@ -60,6 +64,7 @@ public class ReferensdataAdapter
       }
    }
 
+   /** Returns all idtyper. */
    public List<Referensdata> getIdtyper() throws ReferensdataException
    {
       var resourceName = "idtyper";
@@ -67,13 +72,15 @@ public class ReferensdataAdapter
       return mapResponse(apiResponse, referensdataMapper::toReferensdataList, resourceName);
    }
 
-   public Referensdata getIdtyp(String id) throws ReferensdataException
+   /** Returns the idtyp with the given {@code id}. */
+   public Referensdata getIdtyp(UUID id) throws ReferensdataException
    {
       var resourceName = "idtyp";
       var apiResponse = fetchFromClient(() -> referensdataClient.getIdtyp(id), resourceName);
       return mapResponse(apiResponse, referensdataMapper::toReferensdata, resourceName);
    }
 
+   /** Returns all yrkandestatusar. */
    public List<Referensdata> getYrkandestatusar() throws ReferensdataException
    {
       var resourceName = "yrkandestatusar";
@@ -81,13 +88,15 @@ public class ReferensdataAdapter
       return mapResponse(apiResponse, referensdataMapper::toReferensdataList, resourceName);
    }
 
-   public Referensdata getYrkandestatus(String id) throws ReferensdataException
+   /** Returns the yrkandestatus with the given {@code id}. */
+   public Referensdata getYrkandestatus(UUID id) throws ReferensdataException
    {
       var resourceName = "yrkandestatus";
       var apiResponse = fetchFromClient(() -> referensdataClient.getYrkandestatus(id), resourceName);
       return mapResponse(apiResponse, referensdataMapper::toReferensdata, resourceName);
    }
 
+   /** Returns all avsiktstyper. */
    public List<Referensdata> getAvsiktstyper() throws ReferensdataException
    {
       var resourceName = "avsiktstyper";
@@ -95,13 +104,15 @@ public class ReferensdataAdapter
       return mapResponse(apiResponse, referensdataMapper::toReferensdataList, resourceName);
    }
 
-   public Referensdata getAvsiktstyp(String id) throws ReferensdataException
+   /** Returns the avsiktstyp with the given {@code id}. */
+   public Referensdata getAvsiktstyp(UUID id) throws ReferensdataException
    {
       var resourceName = "avsiktstyp";
       var apiResponse = fetchFromClient(() -> referensdataClient.getAvsiktstyp(id), resourceName);
       return mapResponse(apiResponse, referensdataMapper::toReferensdata, resourceName);
    }
 
+   /** Returns all avslutstyper. */
    public List<Referensdata> getAvslutstyper() throws ReferensdataException
    {
       var resourceName = "avslutstyper";
@@ -109,13 +120,15 @@ public class ReferensdataAdapter
       return mapResponse(apiResponse, referensdataMapper::toReferensdataList, resourceName);
    }
 
-   public Referensdata getAvslutstyp(String id) throws ReferensdataException
+   /** Returns the avslutstyp with the given {@code id}. */
+   public Referensdata getAvslutstyp(UUID id) throws ReferensdataException
    {
       var resourceName = "avslutstyp";
       var apiResponse = fetchFromClient(() -> referensdataClient.getAvslutstyp(id), resourceName);
       return mapResponse(apiResponse, referensdataMapper::toReferensdata, resourceName);
    }
 
+   /** Returns all beslutstyper. */
    public List<Referensdata> getBeslutstyper() throws ReferensdataException
    {
       var resourceName = "beslutstyper";
@@ -123,13 +136,15 @@ public class ReferensdataAdapter
       return mapResponse(apiResponse, referensdataMapper::toReferensdataList, resourceName);
    }
 
-   public Referensdata getBeslutstyp(String id) throws ReferensdataException
+   /** Returns the beslutstyp with the given {@code id}. */
+   public Referensdata getBeslutstyp(UUID id) throws ReferensdataException
    {
       var resourceName = "beslutstyp";
       var apiResponse = fetchFromClient(() -> referensdataClient.getBeslutstyp(id), resourceName);
       return mapResponse(apiResponse, referensdataMapper::toReferensdata, resourceName);
    }
 
+   /** Returns all beslutsutfallstyper. */
    public List<Referensdata> getBeslutsutfallstyper() throws ReferensdataException
    {
       var resourceName = "beslutsutfallstyper";
@@ -137,13 +152,15 @@ public class ReferensdataAdapter
       return mapResponse(apiResponse, referensdataMapper::toReferensdataList, resourceName);
    }
 
-   public Referensdata getBeslutsutfallstyp(String id) throws ReferensdataException
+   /** Returns the beslutsutfallstyp with the given {@code id}. */
+   public Referensdata getBeslutsutfallstyp(UUID id) throws ReferensdataException
    {
       var resourceName = "beslutsutfallstyp";
       var apiResponse = fetchFromClient(() -> referensdataClient.getBeslutsutfallstyp(id), resourceName);
       return mapResponse(apiResponse, referensdataMapper::toReferensdata, resourceName);
    }
 
+   /** Returns all uppgiftstatustyper. */
    public List<Referensdata> getUppgiftstatustyper() throws ReferensdataException
    {
       var resourceName = "uppgiftstatustyper";
@@ -151,13 +168,15 @@ public class ReferensdataAdapter
       return mapResponse(apiResponse, referensdataMapper::toReferensdataList, resourceName);
    }
 
-   public Referensdata getUppgiftstatustyp(String id) throws ReferensdataException
+   /** Returns the uppgiftstatustyp with the given {@code id}. */
+   public Referensdata getUppgiftstatustyp(UUID id) throws ReferensdataException
    {
       var resourceName = "uppgiftstatustyp";
       var apiResponse = fetchFromClient(() -> referensdataClient.getUppgiftstatustyp(id), resourceName);
       return mapResponse(apiResponse, referensdataMapper::toReferensdata, resourceName);
    }
 
+   /** Returns all fssainformationstyper. */
    public List<Referensdata> getFSSAinformationstyper() throws ReferensdataException
    {
       var resourceName = "FSSAinformationstyper";
@@ -165,13 +184,15 @@ public class ReferensdataAdapter
       return mapResponse(apiResponse, referensdataMapper::toReferensdataList, resourceName);
    }
 
-   public Referensdata getFSSAinformationstyp(String id) throws ReferensdataException
+   /** Returns the fssainformationstyp with the given {@code id}. */
+   public Referensdata getFSSAinformationstyp(UUID id) throws ReferensdataException
    {
       var resourceName = "FSSAinformationstyp";
       var apiResponse = fetchFromClient(() -> referensdataClient.getFSSAinformationstyp(id), resourceName);
       return mapResponse(apiResponse, referensdataMapper::toReferensdata, resourceName);
    }
 
+   /** Returns all yrkanderoller. */
    public List<Referensdata> getYrkanderoller() throws ReferensdataException
    {
       var resourceName = "yrkanderoller";
@@ -179,13 +200,15 @@ public class ReferensdataAdapter
       return mapResponse(apiResponse, referensdataMapper::toReferensdataList, resourceName);
    }
 
-   public Referensdata getYrkanderoll(String id) throws ReferensdataException
+   /** Returns the yrkanderoll with the given {@code id}. */
+   public Referensdata getYrkanderoll(UUID id) throws ReferensdataException
    {
       var resourceName = "yrkanderoll";
       var apiResponse = fetchFromClient(() -> referensdataClient.getYrkanderoll(id), resourceName);
       return mapResponse(apiResponse, referensdataMapper::toReferensdata, resourceName);
    }
 
+   /** Returns all erbjudanden. */
    public List<Referensdata> getErbjudanden() throws ReferensdataException
    {
       var resourceName = "erbjudanden";
@@ -193,10 +216,59 @@ public class ReferensdataAdapter
       return mapResponse(apiResponse, referensdataMapper::toReferensdataList, resourceName);
    }
 
-   public Referensdata getErbjudande(String id) throws ReferensdataException
+   /** Returns the erbjudande with the given {@code id}. */
+   public Referensdata getErbjudande(UUID id) throws ReferensdataException
    {
       var resourceName = "erbjudande";
       var apiResponse = fetchFromClient(() -> referensdataClient.getErbjudande(id), resourceName);
+      return mapResponse(apiResponse, referensdataMapper::toReferensdata, resourceName);
+   }
+
+   /** Returns all handelsestatustyper. */
+   public List<Referensdata> getHandelsestatustyper() throws ReferensdataException
+   {
+      var resourceName = "handelsestatustyper";
+      var apiResponse = fetchFromClient(referensdataClient::getHandelsestatustyper, resourceName);
+      return mapResponse(apiResponse, referensdataMapper::toReferensdataList, resourceName);
+   }
+
+   /** Returns the handelsestatustyp with the given {@code id}. */
+   public Referensdata getHandelsestatustyp(UUID id) throws ReferensdataException
+   {
+      var resourceName = "handelsestatustyp";
+      var apiResponse = fetchFromClient(() -> referensdataClient.getHandelsestatustyp(id), resourceName);
+      return mapResponse(apiResponse, referensdataMapper::toReferensdata, resourceName);
+   }
+
+   /** Returns all kanaltyper. */
+   public List<Referensdata> getKanaltyper() throws ReferensdataException
+   {
+      var resourceName = "kanaltyper";
+      var apiResponse = fetchFromClient(referensdataClient::getKanaltyper, resourceName);
+      return mapResponse(apiResponse, referensdataMapper::toReferensdataList, resourceName);
+   }
+
+   /** Returns the kanaltyp with the given {@code id}. */
+   public Referensdata getKanaltyp(UUID id) throws ReferensdataException
+   {
+      var resourceName = "kanaltyp";
+      var apiResponse = fetchFromClient(() -> referensdataClient.getKanaltyp(id), resourceName);
+      return mapResponse(apiResponse, referensdataMapper::toReferensdata, resourceName);
+   }
+
+   /** Returns all uppgiftlamnandetyper. */
+   public List<Referensdata> getUppgiftlamnandetyper() throws ReferensdataException
+   {
+      var resourceName = "uppgiftlamnandetyper";
+      var apiResponse = fetchFromClient(referensdataClient::getUppgiftlamnandetyper, resourceName);
+      return mapResponse(apiResponse, referensdataMapper::toReferensdataList, resourceName);
+   }
+
+   /** Returns the uppgiftlamnandetyp with the given {@code id}. */
+   public Referensdata getUppgiftlamnandetyp(UUID id) throws ReferensdataException
+   {
+      var resourceName = "uppgiftlamnandetyp";
+      var apiResponse = fetchFromClient(() -> referensdataClient.getUppgiftlamnandetyp(id), resourceName);
       return mapResponse(apiResponse, referensdataMapper::toReferensdata, resourceName);
    }
 

@@ -9,10 +9,9 @@
       "Content-Type": "application/json"
     },
     "jsonBody": {
-      "id": "{{request.path.[0]}}-{{request.path.[1]}}",
+      "id": "ed7a3aba-7ba7-4639-b92f-87a8bb26989b",
       "kod": "ABC-123",
       "namn": "Testdata"
-    },
-    "transformers": ["response-template"]
+    }
   }
 }
