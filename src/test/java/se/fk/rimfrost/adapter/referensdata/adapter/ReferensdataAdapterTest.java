@@ -4,10 +4,12 @@ import com.github.tomakehurst.wiremock.WireMockServer;
 import io.quarkus.test.InjectMock;
 import io.quarkus.test.component.QuarkusComponentTest;
 import java.util.ArrayList;
+import java.util.UUID;
 import jakarta.inject.Inject;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 import se.fk.rimfrost.adapter.referensdata.model.ImmutableReferensdata;
@@ -21,6 +23,10 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 @QuarkusComponentTest(useSystemConfigSources = true)
 public class ReferensdataAdapterTest
 {
+   private static final UUID TEST_ID = UUID.fromString("ed7a3aba-7ba7-4639-b92f-87a8bb26989b");
+   private static final UUID ERROR_ID = UUID.fromString("00000000-0000-0000-0000-000000000001");
+   private static final UUID UNKNOWN_PROP_ID = UUID.fromString("00000000-0000-0000-0000-000000000005");
+
    private static WireMockServer server;
    private static Referensdata referensdata;
    private final static ArrayList<Referensdata> referensdataList = new ArrayList<>();
@@ -31,10 +37,10 @@ public class ReferensdataAdapterTest
    @InjectMock
    ReferensdataMapper referensdataMapper;
 
-   private se.fk.rimfrost.jaxrsspec.controllers.generatedsource.model.Referensdata createApiReferensData(String id)
+   private se.fk.rimfrost.jaxrsspec.controllers.generatedsource.model.Referensdata createApiReferensData()
    {
       var apiReferensdata = new se.fk.rimfrost.jaxrsspec.controllers.generatedsource.model.Referensdata();
-      apiReferensdata.setId(id);
+      apiReferensdata.setId(TEST_ID);
       apiReferensdata.setKod("ABC-123");
       apiReferensdata.setNamn("Testdata");
 
@@ -53,7 +59,7 @@ public class ReferensdataAdapterTest
       System.setProperty("referensdata.api.base-url", server.baseUrl());
 
       referensdata = ImmutableReferensdata.builder()
-            .id("ed7a3aba-7ba7-4639-b92f-87a8bb26989b")
+            .id(TEST_ID)
             .kod("ABC-123")
             .namn("Testdata")
             .build();
@@ -76,26 +82,29 @@ public class ReferensdataAdapterTest
    }
 
    @Test
+   @DisplayName("Get list of idtyper returns mapped result")
    void testGetIdtyper() throws ReferensdataException
    {
       var apiReferensdataList = new ArrayList<se.fk.rimfrost.jaxrsspec.controllers.generatedsource.model.Referensdata>();
-      apiReferensdataList.add(createApiReferensData("idtyp"));
+      apiReferensdataList.add(createApiReferensData());
 
       Mockito.when(referensdataMapper.toReferensdataList(apiReferensdataList)).thenReturn(referensdataList);
       assertEquals(referensdataList, referensdataAdapter.getIdtyper());
    }
 
    @Test
+   @DisplayName("Get idtyp by ID throws NOT_FOUND when service returns 404")
    void testGetIdtypThrowsNotFound()
    {
-      server.stubFor(WireMock.get(WireMock.urlPathEqualTo("/idtyp/1234"))
+      server.stubFor(WireMock.get(WireMock.urlPathEqualTo("/idtyp/" + ERROR_ID))
             .willReturn(WireMock.aResponse().withStatus(404)));
 
-      var exception = assertThrows(ReferensdataException.class, () -> referensdataAdapter.getIdtyp("1234"));
+      var exception = assertThrows(ReferensdataException.class, () -> referensdataAdapter.getIdtyp(ERROR_ID));
       assertEquals(ReferensdataErrorCode.NOT_FOUND, exception.getErrorCode());
    }
 
    @Test
+   @DisplayName("Get idtyper throws BAD_REQUEST when service returns 400")
    void testGetIdtyperThrowsBadRequest()
    {
       server.stubFor(WireMock.get(WireMock.urlPathEqualTo("/idtyp"))
@@ -106,6 +115,7 @@ public class ReferensdataAdapterTest
    }
 
    @Test
+   @DisplayName("Get idtyper throws SERVICE_UNAVAILABLE when service returns 503")
    void testGetIdtyperThrowsServiceUnavailable()
    {
       server.stubFor(WireMock.get(WireMock.urlPathEqualTo("/idtyp"))
@@ -116,6 +126,7 @@ public class ReferensdataAdapterTest
    }
 
    @Test
+   @DisplayName("Get idtyper throws UNEXPECTED_ERROR when service returns 500")
    void testGetIdtyperThrowsUnexpectedError()
    {
       server.stubFor(WireMock.get(WireMock.urlPathEqualTo("/idtyp"))
@@ -126,180 +137,260 @@ public class ReferensdataAdapterTest
    }
 
    @Test
+   @DisplayName("Get idtyp by ID returns mapped result")
    void testGetIdtyp() throws ReferensdataException
    {
-      var apiReferensdata = createApiReferensData("idtyp-1234");
+      var apiReferensdata = createApiReferensData();
       Mockito.when(referensdataMapper.toReferensdata(apiReferensdata)).thenReturn(referensdata);
-      assertEquals(referensdata, referensdataAdapter.getIdtyp("1234"));
+      assertEquals(referensdata, referensdataAdapter.getIdtyp(TEST_ID));
    }
 
    @Test
+   @DisplayName("Get list of yrkandestatusar returns mapped result")
    void testGetYrkandestatusar() throws ReferensdataException
    {
       var apiReferensdataList = new ArrayList<se.fk.rimfrost.jaxrsspec.controllers.generatedsource.model.Referensdata>();
-      apiReferensdataList.add(createApiReferensData("yrkandestatus"));
+      apiReferensdataList.add(createApiReferensData());
 
       Mockito.when(referensdataMapper.toReferensdataList(apiReferensdataList)).thenReturn(referensdataList);
       assertEquals(referensdataList, referensdataAdapter.getYrkandestatusar());
    }
 
    @Test
+   @DisplayName("Get yrkandestatus by ID returns mapped result")
    void testGetYrkandestatus() throws ReferensdataException
    {
-      var apiReferensdata = createApiReferensData("yrkandestatus-1234");
+      var apiReferensdata = createApiReferensData();
       Mockito.when(referensdataMapper.toReferensdata(apiReferensdata)).thenReturn(referensdata);
-      assertEquals(referensdata, referensdataAdapter.getYrkandestatus("1234"));
+      assertEquals(referensdata, referensdataAdapter.getYrkandestatus(TEST_ID));
    }
 
    @Test
+   @DisplayName("Get list of avsiktstyper returns mapped result")
    void testGetAvsiktstyper() throws ReferensdataException
    {
       var apiReferensdataList = new ArrayList<se.fk.rimfrost.jaxrsspec.controllers.generatedsource.model.Referensdata>();
-      apiReferensdataList.add(createApiReferensData("avsiktstyp"));
+      apiReferensdataList.add(createApiReferensData());
 
       Mockito.when(referensdataMapper.toReferensdataList(apiReferensdataList)).thenReturn(referensdataList);
       assertEquals(referensdataList, referensdataAdapter.getAvsiktstyper());
    }
 
    @Test
+   @DisplayName("Get avsiktstyp by ID returns mapped result")
    void testGetAvsiktstyp() throws ReferensdataException
    {
-      var apiReferensdata = createApiReferensData("avsiktstyp-1234");
+      var apiReferensdata = createApiReferensData();
       Mockito.when(referensdataMapper.toReferensdata(apiReferensdata)).thenReturn(referensdata);
-      assertEquals(referensdata, referensdataAdapter.getAvsiktstyp("1234"));
+      assertEquals(referensdata, referensdataAdapter.getAvsiktstyp(TEST_ID));
    }
 
    @Test
+   @DisplayName("Get list of avslutstyper returns mapped result")
    void testGetAvslutstyper() throws ReferensdataException
    {
       var apiReferensdataList = new ArrayList<se.fk.rimfrost.jaxrsspec.controllers.generatedsource.model.Referensdata>();
-      apiReferensdataList.add(createApiReferensData("avslutstyp"));
+      apiReferensdataList.add(createApiReferensData());
 
       Mockito.when(referensdataMapper.toReferensdataList(apiReferensdataList)).thenReturn(referensdataList);
       assertEquals(referensdataList, referensdataAdapter.getAvslutstyper());
    }
 
    @Test
+   @DisplayName("Get avslutstyp by ID returns mapped result")
    void testGetAvslutstyp() throws ReferensdataException
    {
-      var apiReferensdata = createApiReferensData("avslutstyp-1234");
+      var apiReferensdata = createApiReferensData();
       Mockito.when(referensdataMapper.toReferensdata(apiReferensdata)).thenReturn(referensdata);
-      assertEquals(referensdata, referensdataAdapter.getAvslutstyp("1234"));
+      assertEquals(referensdata, referensdataAdapter.getAvslutstyp(TEST_ID));
    }
 
    @Test
+   @DisplayName("Get list of beslutstyper returns mapped result")
    void testGetBeslutstyper() throws ReferensdataException
    {
       var apiReferensdataList = new ArrayList<se.fk.rimfrost.jaxrsspec.controllers.generatedsource.model.Referensdata>();
-      apiReferensdataList.add(createApiReferensData("beslutstyp"));
+      apiReferensdataList.add(createApiReferensData());
 
       Mockito.when(referensdataMapper.toReferensdataList(apiReferensdataList)).thenReturn(referensdataList);
       assertEquals(referensdataList, referensdataAdapter.getBeslutstyper());
    }
 
    @Test
+   @DisplayName("Get beslutstyp by ID returns mapped result")
    void testGetBeslutstyp() throws ReferensdataException
    {
-      var apiReferensdata = createApiReferensData("beslutstyp-1234");
+      var apiReferensdata = createApiReferensData();
       Mockito.when(referensdataMapper.toReferensdata(apiReferensdata)).thenReturn(referensdata);
-      assertEquals(referensdata, referensdataAdapter.getBeslutstyp("1234"));
+      assertEquals(referensdata, referensdataAdapter.getBeslutstyp(TEST_ID));
    }
 
    @Test
+   @DisplayName("Get list of beslutsutfallstyper returns mapped result")
    void testGetBeslutsutfallstyper() throws ReferensdataException
    {
       var apiReferensdataList = new ArrayList<se.fk.rimfrost.jaxrsspec.controllers.generatedsource.model.Referensdata>();
-      apiReferensdataList.add(createApiReferensData("beslutsutfallstyp"));
+      apiReferensdataList.add(createApiReferensData());
 
       Mockito.when(referensdataMapper.toReferensdataList(apiReferensdataList)).thenReturn(referensdataList);
       assertEquals(referensdataList, referensdataAdapter.getBeslutsutfallstyper());
    }
 
    @Test
+   @DisplayName("Get beslutsutfallstyp by ID returns mapped result")
    void testGetBeslutsutfallstyp() throws ReferensdataException
    {
-      var apiReferensdata = createApiReferensData("beslutsutfallstyp-1234");
+      var apiReferensdata = createApiReferensData();
       Mockito.when(referensdataMapper.toReferensdata(apiReferensdata)).thenReturn(referensdata);
-      assertEquals(referensdata, referensdataAdapter.getBeslutsutfallstyp("1234"));
+      assertEquals(referensdata, referensdataAdapter.getBeslutsutfallstyp(TEST_ID));
    }
 
    @Test
+   @DisplayName("Get list of uppgiftstatustyper returns mapped result")
    void testGetUppgiftstatustyper() throws ReferensdataException
    {
       var apiReferensdataList = new ArrayList<se.fk.rimfrost.jaxrsspec.controllers.generatedsource.model.Referensdata>();
-      apiReferensdataList.add(createApiReferensData("uppgiftstatustyp"));
+      apiReferensdataList.add(createApiReferensData());
 
       Mockito.when(referensdataMapper.toReferensdataList(apiReferensdataList)).thenReturn(referensdataList);
       assertEquals(referensdataList, referensdataAdapter.getUppgiftstatustyper());
    }
 
    @Test
+   @DisplayName("Get uppgiftstatustyp by ID returns mapped result")
    void testGetUppgiftstatustyp() throws ReferensdataException
    {
-      var apiReferensdata = createApiReferensData("uppgiftstatustyp-1234");
+      var apiReferensdata = createApiReferensData();
       Mockito.when(referensdataMapper.toReferensdata(apiReferensdata)).thenReturn(referensdata);
-      assertEquals(referensdata, referensdataAdapter.getUppgiftstatustyp("1234"));
+      assertEquals(referensdata, referensdataAdapter.getUppgiftstatustyp(TEST_ID));
    }
 
    @Test
+   @DisplayName("Get list of fssainformationstyper returns mapped result")
    void testGetFSSAinformationstyper() throws ReferensdataException
    {
       var apiReferensdataList = new ArrayList<se.fk.rimfrost.jaxrsspec.controllers.generatedsource.model.Referensdata>();
-      apiReferensdataList.add(createApiReferensData("fssainformationstyp"));
+      apiReferensdataList.add(createApiReferensData());
 
       Mockito.when(referensdataMapper.toReferensdataList(apiReferensdataList)).thenReturn(referensdataList);
       assertEquals(referensdataList, referensdataAdapter.getFSSAinformationstyper());
    }
 
    @Test
+   @DisplayName("Get fssainformationstyp by ID returns mapped result")
    void testGetFSSAinformationstyp() throws ReferensdataException
    {
-      var apiReferensdata = createApiReferensData("fssainformationstyp-1234");
+      var apiReferensdata = createApiReferensData();
       Mockito.when(referensdataMapper.toReferensdata(apiReferensdata)).thenReturn(referensdata);
-      assertEquals(referensdata, referensdataAdapter.getFSSAinformationstyp("1234"));
+      assertEquals(referensdata, referensdataAdapter.getFSSAinformationstyp(TEST_ID));
    }
 
    @Test
+   @DisplayName("Get list of yrkanderoller returns mapped result")
    void testGetYrkanderoller() throws ReferensdataException
    {
       var apiReferensdataList = new ArrayList<se.fk.rimfrost.jaxrsspec.controllers.generatedsource.model.Referensdata>();
-      apiReferensdataList.add(createApiReferensData("yrkanderoll"));
+      apiReferensdataList.add(createApiReferensData());
 
       Mockito.when(referensdataMapper.toReferensdataList(apiReferensdataList)).thenReturn(referensdataList);
       assertEquals(referensdataList, referensdataAdapter.getYrkanderoller());
    }
 
    @Test
+   @DisplayName("Get yrkanderoll by ID returns mapped result")
    void testGetYrkanderoll() throws ReferensdataException
    {
-      var apiReferensdata = createApiReferensData("yrkanderoll-1234");
+      var apiReferensdata = createApiReferensData();
       Mockito.when(referensdataMapper.toReferensdata(apiReferensdata)).thenReturn(referensdata);
-      assertEquals(referensdata, referensdataAdapter.getYrkanderoll("1234"));
+      assertEquals(referensdata, referensdataAdapter.getYrkanderoll(TEST_ID));
    }
 
    @Test
+   @DisplayName("Get list of erbjudanden returns mapped result")
    void testGetErbjudanden() throws ReferensdataException
    {
       var apiReferensdataList = new ArrayList<se.fk.rimfrost.jaxrsspec.controllers.generatedsource.model.Referensdata>();
-      apiReferensdataList.add(createApiReferensData("erbjudande"));
+      apiReferensdataList.add(createApiReferensData());
 
       Mockito.when(referensdataMapper.toReferensdataList(apiReferensdataList)).thenReturn(referensdataList);
       assertEquals(referensdataList, referensdataAdapter.getErbjudanden());
    }
 
    @Test
+   @DisplayName("Get erbjudande by ID returns mapped result")
    void testGetErbjudande() throws ReferensdataException
    {
-      var apiReferensdata = createApiReferensData("erbjudande-1234");
+      var apiReferensdata = createApiReferensData();
       Mockito.when(referensdataMapper.toReferensdata(apiReferensdata)).thenReturn(referensdata);
-      assertEquals(referensdata, referensdataAdapter.getErbjudande("1234"));
+      assertEquals(referensdata, referensdataAdapter.getErbjudande(TEST_ID));
    }
 
    @Test
+   @DisplayName("Get list of handelsestatustyper returns mapped result")
+   void testGetHandelsestatustyper() throws ReferensdataException
+   {
+      var apiReferensdataList = new ArrayList<se.fk.rimfrost.jaxrsspec.controllers.generatedsource.model.Referensdata>();
+      apiReferensdataList.add(createApiReferensData());
+
+      Mockito.when(referensdataMapper.toReferensdataList(apiReferensdataList)).thenReturn(referensdataList);
+      assertEquals(referensdataList, referensdataAdapter.getHandelsestatustyper());
+   }
+
+   @Test
+   @DisplayName("Get handelsestatustyp by ID returns mapped result")
+   void testGetHandelsestatustyp() throws ReferensdataException
+   {
+      var apiReferensdata = createApiReferensData();
+      Mockito.when(referensdataMapper.toReferensdata(apiReferensdata)).thenReturn(referensdata);
+      assertEquals(referensdata, referensdataAdapter.getHandelsestatustyp(TEST_ID));
+   }
+
+   @Test
+   @DisplayName("Get list of kanaltyper returns mapped result")
+   void testGetKanaltyper() throws ReferensdataException
+   {
+      var apiReferensdataList = new ArrayList<se.fk.rimfrost.jaxrsspec.controllers.generatedsource.model.Referensdata>();
+      apiReferensdataList.add(createApiReferensData());
+
+      Mockito.when(referensdataMapper.toReferensdataList(apiReferensdataList)).thenReturn(referensdataList);
+      assertEquals(referensdataList, referensdataAdapter.getKanaltyper());
+   }
+
+   @Test
+   @DisplayName("Get kanaltyp by ID returns mapped result")
+   void testGetKanaltyp() throws ReferensdataException
+   {
+      var apiReferensdata = createApiReferensData();
+      Mockito.when(referensdataMapper.toReferensdata(apiReferensdata)).thenReturn(referensdata);
+      assertEquals(referensdata, referensdataAdapter.getKanaltyp(TEST_ID));
+   }
+
+   @Test
+   @DisplayName("Get list of uppgiftlamnandetyper returns mapped result")
+   void testGetUppgiftlamnandetyper() throws ReferensdataException
+   {
+      var apiReferensdataList = new ArrayList<se.fk.rimfrost.jaxrsspec.controllers.generatedsource.model.Referensdata>();
+      apiReferensdataList.add(createApiReferensData());
+
+      Mockito.when(referensdataMapper.toReferensdataList(apiReferensdataList)).thenReturn(referensdataList);
+      assertEquals(referensdataList, referensdataAdapter.getUppgiftlamnandetyper());
+   }
+
+   @Test
+   @DisplayName("Get uppgiftlamnandetyp by ID returns mapped result")
+   void testGetUppgiftlamnandetyp() throws ReferensdataException
+   {
+      var apiReferensdata = createApiReferensData();
+      Mockito.when(referensdataMapper.toReferensdata(apiReferensdata)).thenReturn(referensdata);
+      assertEquals(referensdata, referensdataAdapter.getUppgiftlamnandetyp(TEST_ID));
+   }
+
+   @Test
+   @DisplayName("Get idtyp does not throw when response contains unknown JSON property")
    void testGetIdtypWithUnknownProperty()
    {
-      var apiReferensdata = createApiReferensData("idtyp-1234");
+      var apiReferensdata = createApiReferensData();
       Mockito.when(referensdataMapper.toReferensdata(apiReferensdata)).thenReturn(referensdata);
-      assertDoesNotThrow(() -> referensdataAdapter.getIdtyp("5555"));
+      assertDoesNotThrow(() -> referensdataAdapter.getIdtyp(UNKNOWN_PROP_ID));
    }
 }
