@@ -2,6 +2,13 @@
 
 Changelog of rimfrost-adapter-referensdata.
 
+## 1.1.6 (2026-12-28)
+
+### Bug Fixes
+
+-  **deps**  update dependency com.fasterxml.jackson.datatype:jackson-datatype-jsr310 to v2.23.1 ([6e077](https://github.com/Forsakringskassan/rimfrost-adapter-referensdata/commit/6e077e10b4e7fac) renovate[bot])  
+-  revert Referensdata.id and adapter methods from UUID to String ([5d53b](https://github.com/Forsakringskassan/rimfrost-adapter-referensdata/commit/5d53bc3a697b873) Ulf Slunga)  
+
 ## 1.1.5 (2026-12-21)
 
 ### Bug Fixes
