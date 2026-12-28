@@ -8,14 +8,13 @@ import se.fk.rimfrost.adapter.referensdata.model.ImmutableReferensdata;
 import se.fk.rimfrost.adapter.referensdata.model.Referensdata;
 
 import java.util.ArrayList;
-import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 @QuarkusComponentTest
 public class ReferensdataMapperTest
 {
-   private static final UUID TEST_ID = UUID.fromString("ed7a3aba-7ba7-4639-b92f-87a8bb26989b");
+   private static final String TEST_ID = "ed7a3aba-7ba7-4639-b92f-87a8bb26989b";
 
    @Inject
    ReferensdataMapper referensdataMapper;

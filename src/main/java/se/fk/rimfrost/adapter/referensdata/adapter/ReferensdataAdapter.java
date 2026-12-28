@@ -17,7 +17,6 @@ import se.fk.rimfrost.adapter.referensdata.model.Referensdata;
 import se.fk.rimfrost.jaxrsspec.controllers.generatedsource.ReferensdataControllerApi;
 
 import java.util.List;
-import java.util.UUID;
 import java.util.function.Function;
 import java.util.function.Supplier;
 
@@ -73,7 +72,7 @@ public class ReferensdataAdapter
    }
 
    /** Returns the idtyp with the given {@code id}. */
-   public Referensdata getIdtyp(UUID id) throws ReferensdataException
+   public Referensdata getIdtyp(String id) throws ReferensdataException
    {
       var resourceName = "idtyp";
       var apiResponse = fetchFromClient(() -> referensdataClient.getIdtyp(id), resourceName);
@@ -89,7 +88,7 @@ public class ReferensdataAdapter
    }
 
    /** Returns the yrkandestatus with the given {@code id}. */
-   public Referensdata getYrkandestatus(UUID id) throws ReferensdataException
+   public Referensdata getYrkandestatus(String id) throws ReferensdataException
    {
       var resourceName = "yrkandestatus";
       var apiResponse = fetchFromClient(() -> referensdataClient.getYrkandestatus(id), resourceName);
@@ -105,7 +104,7 @@ public class ReferensdataAdapter
    }
 
    /** Returns the avsiktstyp with the given {@code id}. */
-   public Referensdata getAvsiktstyp(UUID id) throws ReferensdataException
+   public Referensdata getAvsiktstyp(String id) throws ReferensdataException
    {
       var resourceName = "avsiktstyp";
       var apiResponse = fetchFromClient(() -> referensdataClient.getAvsiktstyp(id), resourceName);
@@ -121,7 +120,7 @@ public class ReferensdataAdapter
    }
 
    /** Returns the avslutstyp with the given {@code id}. */
-   public Referensdata getAvslutstyp(UUID id) throws ReferensdataException
+   public Referensdata getAvslutstyp(String id) throws ReferensdataException
    {
       var resourceName = "avslutstyp";
       var apiResponse = fetchFromClient(() -> referensdataClient.getAvslutstyp(id), resourceName);
@@ -137,7 +136,7 @@ public class ReferensdataAdapter
    }
 
    /** Returns the beslutstyp with the given {@code id}. */
-   public Referensdata getBeslutstyp(UUID id) throws ReferensdataException
+   public Referensdata getBeslutstyp(String id) throws ReferensdataException
    {
       var resourceName = "beslutstyp";
       var apiResponse = fetchFromClient(() -> referensdataClient.getBeslutstyp(id), resourceName);
@@ -153,7 +152,7 @@ public class ReferensdataAdapter
    }
 
    /** Returns the beslutsutfallstyp with the given {@code id}. */
-   public Referensdata getBeslutsutfallstyp(UUID id) throws ReferensdataException
+   public Referensdata getBeslutsutfallstyp(String id) throws ReferensdataException
    {
       var resourceName = "beslutsutfallstyp";
       var apiResponse = fetchFromClient(() -> referensdataClient.getBeslutsutfallstyp(id), resourceName);
@@ -169,7 +168,7 @@ public class ReferensdataAdapter
    }
 
    /** Returns the uppgiftstatustyp with the given {@code id}. */
-   public Referensdata getUppgiftstatustyp(UUID id) throws ReferensdataException
+   public Referensdata getUppgiftstatustyp(String id) throws ReferensdataException
    {
       var resourceName = "uppgiftstatustyp";
       var apiResponse = fetchFromClient(() -> referensdataClient.getUppgiftstatustyp(id), resourceName);
@@ -185,7 +184,7 @@ public class ReferensdataAdapter
    }
 
    /** Returns the fssainformationstyp with the given {@code id}. */
-   public Referensdata getFSSAinformationstyp(UUID id) throws ReferensdataException
+   public Referensdata getFSSAinformationstyp(String id) throws ReferensdataException
    {
       var resourceName = "FSSAinformationstyp";
       var apiResponse = fetchFromClient(() -> referensdataClient.getFSSAinformationstyp(id), resourceName);
@@ -201,7 +200,7 @@ public class ReferensdataAdapter
    }
 
    /** Returns the yrkanderoll with the given {@code id}. */
-   public Referensdata getYrkanderoll(UUID id) throws ReferensdataException
+   public Referensdata getYrkanderoll(String id) throws ReferensdataException
    {
       var resourceName = "yrkanderoll";
       var apiResponse = fetchFromClient(() -> referensdataClient.getYrkanderoll(id), resourceName);
@@ -217,7 +216,7 @@ public class ReferensdataAdapter
    }
 
    /** Returns the erbjudande with the given {@code id}. */
-   public Referensdata getErbjudande(UUID id) throws ReferensdataException
+   public Referensdata getErbjudande(String id) throws ReferensdataException
    {
       var resourceName = "erbjudande";
       var apiResponse = fetchFromClient(() -> referensdataClient.getErbjudande(id), resourceName);
@@ -233,7 +232,7 @@ public class ReferensdataAdapter
    }
 
    /** Returns the handelsestatustyp with the given {@code id}. */
-   public Referensdata getHandelsestatustyp(UUID id) throws ReferensdataException
+   public Referensdata getHandelsestatustyp(String id) throws ReferensdataException
    {
       var resourceName = "handelsestatustyp";
       var apiResponse = fetchFromClient(() -> referensdataClient.getHandelsestatustyp(id), resourceName);
@@ -249,7 +248,7 @@ public class ReferensdataAdapter
    }
 
    /** Returns the kanaltyp with the given {@code id}. */
-   public Referensdata getKanaltyp(UUID id) throws ReferensdataException
+   public Referensdata getKanaltyp(String id) throws ReferensdataException
    {
       var resourceName = "kanaltyp";
       var apiResponse = fetchFromClient(() -> referensdataClient.getKanaltyp(id), resourceName);
@@ -265,7 +264,7 @@ public class ReferensdataAdapter
    }
 
    /** Returns the uppgiftlamnandetyp with the given {@code id}. */
-   public Referensdata getUppgiftlamnandetyp(UUID id) throws ReferensdataException
+   public Referensdata getUppgiftlamnandetyp(String id) throws ReferensdataException
    {
       var resourceName = "uppgiftlamnandetyp";
       var apiResponse = fetchFromClient(() -> referensdataClient.getUppgiftlamnandetyp(id), resourceName);

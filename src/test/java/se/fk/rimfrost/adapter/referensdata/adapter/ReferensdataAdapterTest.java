@@ -4,7 +4,6 @@ import com.github.tomakehurst.wiremock.WireMockServer;
 import io.quarkus.test.InjectMock;
 import io.quarkus.test.component.QuarkusComponentTest;
 import java.util.ArrayList;
-import java.util.UUID;
 import jakarta.inject.Inject;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
@@ -23,9 +22,9 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 @QuarkusComponentTest(useSystemConfigSources = true)
 public class ReferensdataAdapterTest
 {
-   private static final UUID TEST_ID = UUID.fromString("ed7a3aba-7ba7-4639-b92f-87a8bb26989b");
-   private static final UUID ERROR_ID = UUID.fromString("00000000-0000-0000-0000-000000000001");
-   private static final UUID UNKNOWN_PROP_ID = UUID.fromString("00000000-0000-0000-0000-000000000005");
+   private static final String TEST_ID = "ed7a3aba-7ba7-4639-b92f-87a8bb26989b";
+   private static final String ERROR_ID = "00000000-0000-0000-0000-000000000001";
+   private static final String UNKNOWN_PROP_ID = "00000000-0000-0000-0000-000000000005";
 
    private static WireMockServer server;
    private static Referensdata referensdata;
