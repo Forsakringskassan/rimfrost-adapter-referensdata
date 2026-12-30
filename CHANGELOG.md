@@ -2,6 +2,12 @@
 
 Changelog of rimfrost-adapter-referensdata.
 
+## 1.2.0 (2026-12-29)
+
+### Features
+
+-  lägg till dep-check workflow för interna beroenden ([fe3ad](https://github.com/Forsakringskassan/rimfrost-adapter-referensdata/commit/fe3ad097116a0d5) Ulf Slunga)  
+
 ## 1.1.6 (2026-12-28)
 
 ### Bug Fixes
